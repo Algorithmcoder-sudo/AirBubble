@@ -245,9 +245,9 @@ const StretchFilmInteraction = () => {
           <h4 className="text-xl font-semibold mb-2">Stretch Film Specifications</h4>
           <p className="text-sm text-gray-300">High-tensile strength • Crystal clarity • Superior cling</p>
           <div className="mt-4 space-y-1 text-xs">
-            <div>Material: {interactiveElements.stretchFilm.revealSpecs.material}</div>
-            <div>Thickness: {interactiveElements.stretchFilm.revealSpecs.thickness}</div>
-            <div>Stretch: {interactiveElements.stretchFilm.revealSpecs.stretch}</div>
+            <div>Material: {stretchConfig.revealSpecs?.material || 'Premium LLDPE'}</div>
+            <div>Thickness: {stretchConfig.revealSpecs?.thickness || '15-25 microns'}</div>
+            <div>Stretch: {stretchConfig.revealSpecs?.stretch || 'Up to 300%'}</div>
           </div>
         </div>
       </div>
