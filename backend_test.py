@@ -374,13 +374,13 @@ class MahavirTradersAPITest:
         
         # Test invalid category ID
         response = self.make_request('GET', '/products/categories/invalid-id')
+        self.test_results['total'] += 1
         if response and response.status_code == 404:
             print_success("Invalid category ID returns 404")
             self.test_results['passed'] += 1
         else:
-            print_error("Invalid category ID should return 404")
+            print_error(f"Invalid category ID returned {response.status_code if response else 'None'}, expected 404")
             self.test_results['failed'] += 1
-        self.test_results['total'] += 1
 
         # Test invalid testimonial data (missing required fields)
         invalid_testimonial = {
@@ -389,13 +389,13 @@ class MahavirTradersAPITest:
         }
         
         response = self.make_request('POST', '/testimonials', data=invalid_testimonial)
+        self.test_results['total'] += 1
         if response and response.status_code in [400, 422]:
-            print_success("Invalid testimonial data returns appropriate error")
+            print_success("Invalid testimonial data returns appropriate error (422)")
             self.test_results['passed'] += 1
         else:
-            print_warning("Invalid testimonial data should return 400/422")
-            self.test_results['warnings'] += 1
-        self.test_results['total'] += 1
+            print_error(f"Invalid testimonial data returned {response.status_code if response else 'None'}, expected 400/422")
+            self.test_results['failed'] += 1
 
     def run_all_tests(self):
         """Run all test suites"""
