@@ -48,7 +48,7 @@ const Footer = () => {
                   <Package className="text-[#0a0a0a] w-6 h-6" />
                 </div>
                 <span className="text-2xl font-serif font-semibold">
-                  {navigationData.logo}
+                  {companyData?.name || navigationData.logo}
                 </span>
               </div>
               
