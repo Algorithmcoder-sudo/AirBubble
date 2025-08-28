@@ -136,8 +136,20 @@ const BubbleWrapInteraction = () => {
 
 const StretchFilmInteraction = () => {
   const filmRef = useRef(null);
+  const { config: stretchConfig } = useStretchFilmConfig();
   const [isStretching, setIsStretching] = useState(false);
   const [stretchAmount, setStretchAmount] = useState(0);
+
+  if (!stretchConfig) {
+    return (
+      <div className="stretch-film-container relative w-full h-64 bg-[#2d2d2d] rounded-xl overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-2"></div>
+          <p className="text-white text-sm">Loading stretch film...</p>
+        </div>
+      </div>
+    );
+  }
   
   const handleStretchStart = (e) => {
     setIsStretching(true);
