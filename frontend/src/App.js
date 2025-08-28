@@ -32,6 +32,10 @@ const Home = () => {
       <LuxuryNavigation />
       <LuxuryHero />
       <InteractiveShowcase />
+      <ProductCategories />
+      <LuxuryFeatures />
+      <Testimonials />
+      <Footer />
     </div>
   );
 };
