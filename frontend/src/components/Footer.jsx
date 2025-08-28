@@ -1,6 +1,7 @@
 import React from 'react';
 import { Package, Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
-import { contactInfo, navigationData } from '../data/mockData';
+import { useContactInfo } from '../hooks/useContact';
+import { useCompanyData } from '../hooks/useCompanyData';
 import { Button } from './ui/button';
 
 const Footer = () => {
