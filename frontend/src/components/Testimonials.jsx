@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { testimonials } from '../data/mockData';
+import { useTestimonials } from '../hooks/useTestimonials';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 
