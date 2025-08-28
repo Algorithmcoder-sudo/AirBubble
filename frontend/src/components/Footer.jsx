@@ -5,6 +5,30 @@ import { useCompanyData } from '../hooks/useCompanyData';
 import { Button } from './ui/button';
 
 const Footer = () => {
+  const { contactInfo, loading: contactLoading } = useContactInfo();
+  const { companyData, loading: companyLoading } = useCompanyData();
+
+  // Navigation items (keeping static for now)
+  const navigationData = {
+    logo: "Mahavir Traders",
+    menuItems: [
+      { name: "Home", path: "/" },
+      { name: "Products", path: "/products" },
+      { name: "About", path: "/about" },
+      { name: "Contact", path: "/contact" }
+    ]
+  };
+
+  if (contactLoading || companyLoading) {
+    return (
+      <footer className="bg-gradient-to-b from-[#0a0a0a] to-[#000000] text-white py-8">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <div className="animate-spin w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-[#e8e8e8]">Loading...</p>
+        </div>
+      </footer>
+    );
+  }
   return (
     <footer className="bg-gradient-to-b from-[#0a0a0a] to-[#000000] text-white relative overflow-hidden">
       {/* Background Elements */}
