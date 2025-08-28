@@ -368,7 +368,7 @@ const BoxOpeningEffect = () => {
         
         {/* Box Contents (Initially Hidden) */}
         <div className="absolute top-8 left-4 right-4 bottom-4">
-          {interactiveElements.corrugatedBox.contents.map((item, index) => (
+          {boxConfig.contents?.map((item, index) => (
             <div 
               key={index}
               className={`box-content-item w-full h-6 bg-gradient-to-r from-${item.color}-600 to-${item.color}-700 rounded mb-2 opacity-0 flex items-center px-2`}
@@ -380,7 +380,7 @@ const BoxOpeningEffect = () => {
         
         {/* Information Cards */}
         <div className="absolute -right-20 top-0 space-y-2">
-          {interactiveElements.corrugatedBox.specifications.map((spec, index) => (
+          {boxConfig.specifications?.map((spec, index) => (
             <div key={index} className="info-card bg-[#0a0a0a] text-white p-3 rounded-lg shadow-lg opacity-0 max-w-48 border border-[#d4af37]/20">
               <h5 className="text-sm font-semibold text-[#d4af37]">{spec.name}</h5>
               <p className="text-xs text-gray-300">{spec.description}</p>
