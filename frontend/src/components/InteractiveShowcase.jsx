@@ -66,7 +66,8 @@ const BubbleWrapInteraction = () => {
   };
 
   const getContentForBubble = (bubbleId) => {
-    return interactiveElements.bubbleWrap.revealContent[bubbleId] || 'Premium';
+    if (!bubbleConfig || !bubbleConfig.revealContent) return 'Premium';
+    return bubbleConfig.revealContent[bubbleId] || 'Premium';
   };
 
   return (
