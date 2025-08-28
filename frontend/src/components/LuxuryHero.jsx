@@ -206,11 +206,11 @@ const LuxuryHero = () => {
       {/* Center Logo Section */}
       <div className="relative z-20 text-center max-w-2xl mx-auto px-6">
         <h1 ref={titleRef} className="hero-title text-6xl lg:text-8xl font-serif font-semibold mb-4 bg-gradient-to-r from-[#d4af37] to-[#f4d03f] bg-clip-text text-transparent leading-tight">
-          {companyInfo.name}
+          {companyData.name}
         </h1>
         
         <p className="hero-subtitle text-lg text-[#e8e8e8] max-w-xl mx-auto mb-8 opacity-90 leading-relaxed">
-          {companyInfo.tagline}
+          {companyData.tagline}
         </p>
         
         <div className="flex flex-col items-center space-y-6">
