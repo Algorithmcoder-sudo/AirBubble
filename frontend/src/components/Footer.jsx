@@ -53,8 +53,7 @@ const Footer = () => {
               </div>
               
               <p className="text-[#e8e8e8] text-lg leading-relaxed mb-8 max-w-md">
-                Premium packaging solutions crafted with precision and designed for excellence. 
-                Your trusted partner for all packaging needs since 2010.
+                {companyData?.description || "Premium packaging solutions crafted with precision and designed for excellence. Your trusted partner for all packaging needs since 2010."}
               </p>
               
               <div className="flex items-center space-x-4">
