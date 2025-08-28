@@ -5,6 +5,10 @@ import axios from "axios";
 import LuxuryNavigation from "./components/LuxuryNavigation";
 import LuxuryHero from "./components/LuxuryHero";
 import InteractiveShowcase from "./components/InteractiveShowcase";
+import ProductCategories from "./components/ProductCategories";
+import LuxuryFeatures from "./components/LuxuryFeatures";
+import Testimonials from "./components/Testimonials";
+import Footer from "./components/Footer";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
