@@ -15,6 +15,22 @@ const LuxuryHero = () => {
   const [playingLeft, setPlayingLeft] = useState(false);
   const [playingRight, setPlayingRight] = useState(false);
 
+  // Use API data instead of mock data
+  const { companyData } = useCompanyData();
+  const { categories: productCategories } = useProductCategories();
+
+  // Show loading state if data is not ready
+  if (!companyData || !productCategories || productCategories.length < 2) {
+    return (
+      <section className="relative h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-[#e8e8e8]">Loading luxury experience...</p>
+        </div>
+      </section>
+    );
+  }
+
   useEffect(() => {
     // Cinematic entrance animation
     const tl = gsap.timeline();
