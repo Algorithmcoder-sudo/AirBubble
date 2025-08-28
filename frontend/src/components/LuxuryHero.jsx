@@ -142,22 +142,18 @@ const LuxuryHero = () => {
         <div ref={leftVideoRef} className="relative w-full h-full overflow-hidden">
           {/* Video Background */}
           <div className="absolute inset-0">
-            {playingLeft ? (
-              <ReactPlayer
-                url={productCategories[0].videoUrl}
-                playing={true}
-                loop={true}
-                muted={true}
-                width="100%"
-                height="100%"
-                style={{ objectFit: 'cover' }}
-              />
-            ) : (
-              <img 
-                src={productCategories[0].thumbnailUrl}
-                alt={productCategories[0].name}
-                className="w-full h-full object-cover"
-              />
+            <img 
+              src={productCategories[0].thumbnailUrl}
+              alt={productCategories[0].name}
+              className="w-full h-full object-cover transition-all duration-500"
+              style={{
+                filter: playingLeft ? 'brightness(1.2) contrast(1.1)' : 'brightness(0.8)',
+                transform: playingLeft ? 'scale(1.05)' : 'scale(1)'
+              }}
+            />
+            {/* Video Overlay Effect */}
+            {playingLeft && (
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 animate-pulse"></div>
             )}
           </div>
           
