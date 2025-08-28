@@ -108,7 +108,7 @@ const Footer = () => {
                 <div className="flex items-start space-x-3">
                   <Phone className="w-5 h-5 text-[#d4af37] mt-1" />
                   <div>
-                    <p className="text-[#e8e8e8]">{contactInfo.phone}</p>
+                    <p className="text-[#e8e8e8]">{contactInfo?.phone || "+91 98765 43210"}</p>
                     <p className="text-sm text-gray-400">Call Us Anytime</p>
                   </div>
                 </div>
@@ -116,7 +116,7 @@ const Footer = () => {
                 <div className="flex items-start space-x-3">
                   <Mail className="w-5 h-5 text-[#d4af37] mt-1" />
                   <div>
-                    <p className="text-[#e8e8e8]">{contactInfo.email}</p>
+                    <p className="text-[#e8e8e8]">{contactInfo?.email || "info@mahavirtraders.com"}</p>
                     <p className="text-sm text-gray-400">Email Support</p>
                   </div>
                 </div>
@@ -124,7 +124,7 @@ const Footer = () => {
                 <div className="flex items-start space-x-3">
                   <MapPin className="w-5 h-5 text-[#d4af37] mt-1" />
                   <div>
-                    <p className="text-[#e8e8e8]">{contactInfo.address}</p>
+                    <p className="text-[#e8e8e8]">{contactInfo?.address || "Industrial Estate, Packaging Hub, Mumbai - 400001"}</p>
                     <p className="text-sm text-gray-400">Visit Our Office</p>
                   </div>
                 </div>
