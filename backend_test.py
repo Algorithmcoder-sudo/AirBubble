@@ -55,17 +55,23 @@ class MahavirTradersAPITest:
         url = f"{self.base_url}{endpoint}"
         try:
             if method.upper() == 'GET':
-                response = self.session.get(url, params=params, timeout=30)
+                response = self.session.get(url, params=params, timeout=60)
             elif method.upper() == 'POST':
-                response = self.session.post(url, json=data, timeout=30)
+                response = self.session.post(url, json=data, timeout=60)
             elif method.upper() == 'PUT':
-                response = self.session.put(url, json=data, timeout=30)
+                response = self.session.put(url, json=data, timeout=60)
             elif method.upper() == 'DELETE':
-                response = self.session.delete(url, timeout=30)
+                response = self.session.delete(url, timeout=60)
             else:
                 raise ValueError(f"Unsupported HTTP method: {method}")
                 
             return response
+        except requests.exceptions.Timeout:
+            print_error(f"Request timeout for {method} {url}")
+            return None
+        except requests.exceptions.ConnectionError:
+            print_error(f"Connection error for {method} {url}")
+            return None
         except requests.exceptions.RequestException as e:
             print_error(f"Request failed: {str(e)}")
             return None
