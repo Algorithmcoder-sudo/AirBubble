@@ -6,17 +6,36 @@ import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 
 const BubbleWrapInteraction = () => {
-  const [bubbles, setBubbles] = useState(
-    Array.from({ length: 40 }, (_, i) => ({
-      id: i,
-      row: Math.floor(i / 8),
-      col: i % 8,
-      popped: false,
-      x: (i % 8) * 60 + 30,
-      y: Math.floor(i / 8) * 60 + 30
-    }))
-  );
+  const { config: bubbleConfig } = useBubbleWrapConfig();
+  const [bubbles, setBubbles] = useState([]);
   const [poppedCount, setPoppedCount] = useState(0);
+
+  // Initialize bubbles when config is loaded
+  useEffect(() => {
+    if (bubbleConfig) {
+      setBubbles(
+        Array.from({ length: bubbleConfig.bubbleCount || 40 }, (_, i) => ({
+          id: i,
+          row: Math.floor(i / (bubbleConfig.cols || 8)),
+          col: i % (bubbleConfig.cols || 8),
+          popped: false,
+          x: (i % (bubbleConfig.cols || 8)) * 60 + 30,
+          y: Math.floor(i / (bubbleConfig.cols || 8)) * 60 + 30
+        }))
+      );
+    }
+  }, [bubbleConfig]);
+
+  if (!bubbleConfig) {
+    return (
+      <div className="bubble-wrap-container relative w-full h-96 bg-gradient-to-b from-gray-800 to-gray-900 rounded-xl overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-2"></div>
+          <p className="text-white text-sm">Loading bubble wrap...</p>
+        </div>
+      </div>
+    );
+  }
 
   const handleBubblePop = (bubbleId) => {
     setBubbles(prev => prev.map(bubble => 
