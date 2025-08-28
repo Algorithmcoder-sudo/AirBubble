@@ -1,14 +1,21 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime
+
+# Import models
+from models.company import Company, CompanyCreate, CompanyUpdate
+from models.product_category import ProductCategory, ProductCategoryCreate, ProductCategoryUpdate
+from models.testimonial import Testimonial, TestimonialCreate, TestimonialUpdate
+from models.contact import ContactInfo, ContactInfoUpdate, Inquiry, InquiryCreate, NewsletterSubscription, NewsletterCreate
+from models.interactive_element import InteractiveElement, InteractiveElementCreate, InteractiveElementUpdate
 
 
 ROOT_DIR = Path(__file__).parent
