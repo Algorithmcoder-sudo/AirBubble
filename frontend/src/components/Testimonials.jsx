@@ -38,6 +38,7 @@ const TestimonialCard = ({ testimonial, isActive }) => {
 const Testimonials = () => {
   const sectionRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { testimonials, loading } = useTestimonials({ featured: true });
   
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -73,12 +74,27 @@ const Testimonials = () => {
   }, []);
   
   const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    if (testimonials.length > 0) {
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    }
   };
   
   const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    if (testimonials.length > 0) {
+      setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    }
   };
+
+  if (loading) {
+    return (
+      <section className="py-20 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a]">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <div className="animate-spin w-8 h-8 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-[#e8e8e8]">Loading testimonials...</p>
+        </div>
+      </section>
+    );
+  }
   
   return (
     <section ref={sectionRef} className="py-20 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] relative overflow-hidden">
