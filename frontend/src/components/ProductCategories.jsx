@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ArrowRight, Package, Shield, Zap, Star, Award, CheckCircle } from 'lucide-react';
-import { productCategories } from '../data/mockData';
+import { useProductCategories } from '../hooks/useProductCategories';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 
