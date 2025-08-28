@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { Play, ArrowRight } from 'lucide-react';
-import ReactPlayer from 'react-player';
-import { heroData, productCategories, companyInfo } from '../data/mockData';
+import { Play } from 'lucide-react';
+import { useCompanyData } from '../hooks/useCompanyData';
+import { useProductCategories } from '../hooks/useProductCategories';
 import { Button } from './ui/button';
 
 const LuxuryHero = () => {
