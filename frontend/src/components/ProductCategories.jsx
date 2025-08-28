@@ -117,6 +117,7 @@ const ProductCategoryCard = ({ product, index }) => {
 
 const ProductCategories = () => {
   const sectionRef = useRef(null);
+  const { categories: productCategories, loading } = useProductCategories();
   
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -142,6 +143,17 @@ const ProductCategories = () => {
     
     return () => observer.disconnect();
   }, []);
+
+  if (loading) {
+    return (
+      <section className="py-20 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <div className="animate-spin w-8 h-8 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-[#e8e8e8]">Loading product categories...</p>
+        </div>
+      </section>
+    );
+  }
   
   return (
     <section ref={sectionRef} className="py-20 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a]">
