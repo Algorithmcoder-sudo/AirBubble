@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ArrowRight, Package, Shield, Zap } from 'lucide-react';
-import { interactiveElements, productCategories } from '../data/mockData';
+import { useBubbleWrapConfig, useStretchFilmConfig, useCorrugatedBoxConfig } from '../hooks/useInteractiveElements';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 
