@@ -257,7 +257,19 @@ const StretchFilmInteraction = () => {
 
 const BoxOpeningEffect = () => {
   const boxRef = useRef(null);
+  const { config: boxConfig } = useCorrugatedBoxConfig();
   const [isOpen, setIsOpen] = useState(false);
+
+  if (!boxConfig) {
+    return (
+      <div className="box-container relative w-full h-96 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full mx-auto mb-2"></div>
+          <p className="text-white text-sm">Loading corrugated box...</p>
+        </div>
+      </div>
+    );
+  }
   
   const handleBoxOpen = () => {
     if (isOpen) return;
